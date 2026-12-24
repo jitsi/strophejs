@@ -1451,6 +1451,12 @@ Strophe.TimedHandler = class TimedHandler {
  *  relative URLs both BOSH and WebSocket connections will use their secure
  *  variants if the current connection to the site is also secure (https).
  *
+ *  subprotocols:
+ *
+ *  An array of WebSocket subprotocols to offer to the server in addition to
+ *  "xmpp". It is read on every connect. It is not used with the "worker"
+ *  option.
+ *
  *  worker:
  *
  *  Set this option to URL from where the shared worker script should be loaded.

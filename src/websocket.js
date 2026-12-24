@@ -153,7 +153,10 @@ Strophe.Websocket = class Websocket {
     _connect () {
         // Ensure that there is no open WebSocket from a previous Connection.
         this._closeSocket();
-        this.socket = new WebSocket(this._conn.service, "xmpp");
+        this.socket = new WebSocket(
+            this._conn.service,
+            ["xmpp"].concat(this._conn.options.subprotocols || [])
+        );
         this.socket.onopen = () => this._onOpen();
         this.socket.onerror = (e) => this._onError(e);
         this.socket.onclose = (e) => this._onClose(e);
